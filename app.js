@@ -17,8 +17,6 @@ const app = express();
 
 // Define the port number where our server will listen
 const PORT = 3002;
-const contacts = [];
-
 //Enable static file serving
 app.use(express.static('public'));
 app.use(express.urlencoded({extended: true}))
@@ -46,20 +44,45 @@ app.get('/contact-form', (req, res) => {
     res.render('contact-form');
 });
 
-app.post('/confirm', (req,res) => {
+app.post('/confirm', async(req,res) => {
     const contact = req.body;
     contact.timestamp = new Date();
     console.log(contact);   
 
+    const sql = `INSERT INTO contacts (fname, lname, job, company, linkedin, email, howMeet, other, message, mail)
+                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+
     //add contact to contacts array
-    contacts.push(contact);
-    console.log(contacts);      
+    // contacts.push(contact);
+    // console.log(contacts);
+    
+    const params = [
+        contact.fname,
+        contact.lname,
+        contact.job,
+        contact.company,
+        contact.linkedin,
+        contact.email,
+        contact.howMeet,
+        contact.other,
+        contact.message,
+        contact.mail || null
+    ];
+
+    //Execute the query
+    const [result] = await pool.execute(sql, params);
 
     res.render('confirm', {contact})
 });
 
-app.get('/admin', (req, res) => {
-    res.render('admin', {contacts})
+app.get('/admin', async(req, res) => {
+    try {
+        const [contacts] = await pool.query('SELECT * FROM contacts')
+        res.render('admin', {contacts})
+    } catch(err) {
+        console.error('Database err: ', err);
+        res.status(500).send('Database error occured.')
+    } 
 })
 
 // Start the server and listen on the specified port 

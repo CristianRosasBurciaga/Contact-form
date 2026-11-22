@@ -25,7 +25,7 @@ document.getElementById("contact-form").onsubmit = () => {
     //But if it is filled, it must start with https://linkedin.com/in/ 
     let linkedInURL = document.getElementById("linkedin").value.trim();
     if(linkedInURL !== "") {
-    let regexLinkedIn = /^https:\/\/linkedin\.com\/in\/+/;
+    let regexLinkedIn = /^https:\/\/www\.linkedin\.com\/in\/+/;
 
     if(regexTest(regexLinkedIn, linkedInURL) === false) {
         document.getElementById("error-linkedin").style.display = "block";
@@ -39,7 +39,7 @@ document.getElementById("contact-form").onsubmit = () => {
     if(howMeet === "none") {
         document.getElementById("error-how-meet").style.display = "block";
         valid = false;
-    } else if(howMeet === "other") {
+    } else if(howMeet === "other" && other === "") {
         document.getElementById("error-other").style.display = "block";
         valid = false;
     }

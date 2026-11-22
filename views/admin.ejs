@@ -31,7 +31,6 @@
                         <th>Email</th>
                         <th>Met via</th>
                         <th>Message</th>
-                        <th>Date/Time</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -48,7 +47,6 @@
                             <td><%= contact.other %></td>
                             <% } %>
                             <td><%= contact.message %></td>
-                            <td><%= contact.timestamp.toLocaleString() %></td>
                         </tr>
                     <%}); %>
                 </tbody>
