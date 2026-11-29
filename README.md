@@ -6,7 +6,7 @@ This web application helped me practice and apply the following web development 
 4. EJS
 5. Databases
 6. Authentication
-7. Server-side Validation
+7. Server-Side Validation
 
 ## About this project
 This is a full stack web application that showcases my resume, projects, and a form that stores a database for professional contacts. 
