@@ -146,6 +146,12 @@ header {
     align-items: center;
 }
 
+#logout-button {
+    display: inline-block;
+    margin: 1rem;
+    border: none;
+}
+
 .projects {
     p {
         margin-bottom: 1rem;
@@ -153,6 +159,7 @@ header {
     img {
         max-width: 100%;
         border: 2px solid black;
+        border-radius: 0.5rem;
     }
     a {
        display: inline-block;

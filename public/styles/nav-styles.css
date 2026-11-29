@@ -13,6 +13,8 @@ nav {
 #link-container {
     display: flex;
     justify-content: space-evenly;
+    gap: clamp(0.5rem, 1rem, 2rem);
+    flex-wrap: wrap;
     border: none;
 }
 
@@ -28,7 +30,5 @@ a{
 }
 
 @media screen and (max-width: 768px) {
-    a {
-        flex-shrink: 1;
-    }
+    
 } 

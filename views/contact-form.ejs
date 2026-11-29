@@ -16,7 +16,7 @@
 
    <% if(errors) { %>
             <% errors.forEach(error => {%>
-                <p><% error %></p> 
+                <p><%= error %></p> 
             <% }) %>
         <% } %> 
     <form action="/confirm" method="post" id="contact-form">
@@ -66,7 +66,7 @@
            <!-- Dropdown select on how we met -->
            <div id="how-meet-group">
                 <label for="howMeet"> How did we meet?</label>
-                <select name="howMeet" id="how-meet">
+                <select name="howMeet" id="howMeet">
                     <option value="none">Please select</option>
                     <option value="Networking Event">Networking Event</option>
                     <option value="Workplace">Workplace</option>
@@ -95,7 +95,7 @@
                 <!-- checkbox to add me to mailing list -->
                 <label for="mail-list">
                     <input type="checkbox" name="mailList" id="mail-list" value="checked">
-                    Please add me to your mailing list (if checked, email is required)
+                    Please add me to your mailing list <br>*(if checked, email & email format are required)
                 </label>
 
                 <!-- choose format for the email -->

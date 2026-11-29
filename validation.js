@@ -5,16 +5,15 @@ export function validateForm(data) {
     //Store error messages in an array 
     const errors = [];
 
-    // const inValidNames = "";
-    // if(data.fname.trim() === "" || data.lname.trim() === "");
-    // errors.push("firstname or lastname is empty");
+    if(data.fname.trim() === "" || data.lname.trim() === "") {
+    errors.push("First name or last name are empty") }
 
     const validHowMeet = ["Networking Event", "Workplace", "Online Meeting", "other"];
     if(!validHowMeet.includes(data.howMeet)) {
         errors.push("How we met must have values of networking event, workplace, online meeting, or other");
     }
     const validEmailFormats = ["text", "HTML"];
-    if(data.mailList === 'checked' && !validEmailFormats.includes(data.emailFormat)) {
+    if(data.mailList === 'checked' && !validEmailFormats.includes(data.mail)) {
         errors.push("Email format must either be text or HTML");
     }
  //Return result

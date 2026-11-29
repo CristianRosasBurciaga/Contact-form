@@ -102,7 +102,7 @@ fieldset {
     border: none;
 }
 
-input[type="text"], input[type="email"], select {
+input[type="text"], input[type="password"], input[type="email"], select {
     height: 2.2rem;
 }
 
@@ -114,7 +114,7 @@ textarea {
 button {
     background-color: rgb(25, 173, 25);
     color: white;
-    padding:  0.6rem 1rem;
+    padding:  1rem 2rem;
     border-radius: 0.2rem;
     margin: 0 1rem 1rem 1rem;
     border: none;
@@ -128,4 +128,11 @@ button:hover {
 .error {
     color: red;
     display: none;
+}
+
+@media screen and (max-width: 768px) {
+    #content-container {
+        min-width:100%;
+        margin: 0;
+    }
 }

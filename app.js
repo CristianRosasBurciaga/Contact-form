@@ -3,6 +3,7 @@ import express from 'express';
 import mysql2 from 'mysql2';
 import dotenv from 'dotenv';
 dotenv.config();
+import session from 'express-session';
 import {validateForm} from './validation.js'
 
 
@@ -23,6 +24,20 @@ const PORT = 3002;
 app.use(express.static('public'));
 app.use(express.urlencoded({extended: true}))
 app.set('view engine', 'ejs');
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: { maxAge: 1000 * 60 * 60}
+}));
+
+function requireLogin(req, res, next) {
+    if(req.session.loggedIn) {
+        next();
+    } else {
+        res.redirect('/login');
+    }
+}
 
 //TEST CODE
 app.get('/db-test', async(req, res) => {
@@ -46,7 +61,7 @@ app.get('/portfolio', (req, res) => {
     res.render('portfolio');
 })
 app.get('/contact-form', (req, res) => {
-    res.render('contact-form');
+    res.render('contact-form', {errors: null});
 });
 
 app.post('/confirm', async(req,res) => {
@@ -88,7 +103,38 @@ app.post('/confirm', async(req,res) => {
     res.render('confirm', {contact})
 });
 
-app.get('/admin', async(req, res) => {
+app.get('/login', (req, res) => {
+    res.render('login', {error: null});
+});
+
+app.post('/login', (req, res) => {
+    const username = req.body.username;
+    const password = req.body.password;
+
+    //Compare them to the username and password store in .env
+    if(username === process.env.ADMIN_USER &&
+        password === process.env.ADMIN_PASSWORD) {
+
+            //Correct! Remember that this user is logged in
+            req.session.loggedIn = true;
+
+            //Send them to the admin page
+            res.redirect('/admin');
+        } else {
+            //Wrong username or password - show the form again with
+            //Note: we don't say WHICH one was wrong.
+
+            res.render('login', { error: 'Invalid username or password' });
+        }
+});
+
+app.get('/logout', (req, res) => {
+    req.session.destroy(() => {
+        res.redirect('/login');
+    });
+});
+
+app.get('/admin', requireLogin, async(req, res) => {
     try {
         const [contacts] = await pool.query('SELECT * FROM contacts')
         res.render('admin', {contacts})

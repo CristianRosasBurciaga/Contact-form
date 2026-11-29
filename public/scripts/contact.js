@@ -34,7 +34,7 @@ document.getElementById("contact-form").onsubmit = () => {
     }
 
      //form validation for how we met
-    let howMeet = document.getElementById("how-meet").value;
+    let howMeet = document.getElementById("howMeet").value;
     let other = document.getElementById("other").value.trim();
     if(howMeet === "none") {
         document.getElementById("error-how-meet").style.display = "block";
