@@ -3,6 +3,8 @@ import express from 'express';
 import mysql2 from 'mysql2';
 import dotenv from 'dotenv';
 dotenv.config();
+import {validateForm} from './validation.js'
+
 
 const pool = mysql2.createPool({
     host: process.env.DB_HOST,
@@ -40,6 +42,9 @@ app.get('/', (req, res) => {
     res.render('home');
 });
 
+app.get('/portfolio', (req, res) => {
+    res.render('portfolio');
+})
 app.get('/contact-form', (req, res) => {
     res.render('contact-form');
 });
@@ -47,10 +52,17 @@ app.get('/contact-form', (req, res) => {
 app.post('/confirm', async(req,res) => {
     const contact = req.body;
     contact.timestamp = new Date();
-    console.log(contact);   
+    // console.log(contact); 
+    
+    const valid = validateForm(contact);
+    if(!valid.isValid) {
+        console.log(valid);
+        res.render('contact-form', {errors: valid.errors});
+        return;
+    }
 
-    const sql = `INSERT INTO contacts (fname, lname, job, company, linkedin, email, howMeet, other, message, mail)
-                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+    const sql = `INSERT INTO contacts (fname, lname, job, company, linkedin, email, howMeet, other, message, mail, emailFormat)
+                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
 
     //add contact to contacts array
     // contacts.push(contact);
@@ -66,12 +78,13 @@ app.post('/confirm', async(req,res) => {
         contact.howMeet,
         contact.other,
         contact.message,
-        contact.mail || null
+        contact.mail ? 1 : 0,
+        contact.emailFormat || null
     ];
 
     //Execute the query
     const [result] = await pool.execute(sql, params);
-
+    console.log(contact);
     res.render('confirm', {contact})
 });
 

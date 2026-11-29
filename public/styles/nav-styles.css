@@ -4,7 +4,7 @@ body {
 
 nav {
     background-color:#D2D6DB;
-    width: 100%;
+    max-width: 100%;
     position: sticky;
     top: 0;
     padding: 1.5rem;
@@ -26,3 +26,9 @@ a{
 } a:hover {
     background-color: #1D4ED8;
 }
+
+@media screen and (max-width: 768px) {
+    a {
+        flex-shrink: 1;
+    }
+} 

@@ -146,6 +146,21 @@ header {
     align-items: center;
 }
 
+.projects {
+    p {
+        margin-bottom: 1rem;
+    }
+    img {
+        max-width: 100%;
+        border: 2px solid black;
+    }
+    a {
+       display: inline-block;
+       margin-bottom: 1rem;
+    }
+    
+}
+
 @media screen and (min-width: 600px) and (max-width: 768px) {
     #content-container {
         min-width:100%;

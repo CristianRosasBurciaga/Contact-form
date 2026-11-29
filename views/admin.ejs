@@ -31,6 +31,8 @@
                         <th>Email</th>
                         <th>Met via</th>
                         <th>Message</th>
+                        <th>Mail List</th>
+                        <th>Email Format</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -47,6 +49,8 @@
                             <td><%= contact.other %></td>
                             <% } %>
                             <td><%= contact.message %></td>
+                            <td><%= contact.mail %></td>
+                            <td><%= contact.emailFormat %></td>
                         </tr>
                     <%}); %>
                 </tbody>
